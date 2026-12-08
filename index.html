@@ -302,18 +302,12 @@
     font-size: 18px;
     letter-spacing: 0.02em;
     color: var(--navy);
-    margin-bottom: 4px;
+    margin-bottom: 1rem;
     text-transform: uppercase;
     border-left: 4px solid var(--yellow);
     padding-left: 10px;
   }
 
-  .day-subheading {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    padding-left: 14px;
-  }
 
   /* ── SCHEDULE ROWS ────────────────────────────── */
   .schedule { display: flex; flex-direction: column; gap: 5px; }
@@ -340,6 +334,7 @@
   .pill {
     border-radius: 6px;
     padding: 11px 14px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -436,6 +431,9 @@
       font-size: 12px;
       line-height: 1.4;
       color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .pill[data-expandable] .pill-toggle {
       display: block;
@@ -474,7 +472,7 @@
   /* ── RESPONSIVE ───────────────────────────────── */
   @media (max-width: 520px) {
     .tabs { flex-wrap: wrap; }
-    .row  { grid-template-columns: 52px 1fr; }
+    .row  { grid-template-columns: 52px minmax(0, 1fr); }
     .header-inner h1 { font-size: 22px; }
   }
 
@@ -572,19 +570,16 @@
 <!-- DAY 1 -->
 <div class="day-panel active" id="d1">
 <div class="day-heading">Day 1 — Learning &amp; Launching</div>
-<div class="day-subheading">Tuesday 23 March — arrive, meet your group and launch your project</div>
 <div class="schedule" id="schedule-d1"></div>
 </div>
 <!-- DAY 2 -->
 <div class="day-panel" id="d2">
 <div class="day-heading">Day 2 — Exploring &amp; Collaborating</div>
-<div class="day-subheading">Wednesday 24 March — build your project, meet alumni and tour the engineering labs</div>
 <div class="schedule" id="schedule-d2"></div>
 </div>
 <!-- DAY 3 -->
 <div class="day-panel" id="d3">
 <div class="day-heading">Day 3 — Applying &amp; Actualising</div>
-<div class="day-subheading">Thursday 25 March — present to employers, get feedback and celebrate</div>
 <div class="schedule" id="schedule-d3"></div>
 </div>
 <div class="footer">
@@ -607,7 +602,7 @@ const timetable = {
       "type": "log",
       "name": "Student arrival",
       "detail": "Day one starts here. Meet your Team Leader at the coach park or station, then walk to Ramphal for games and lunch. If you’d like to pray, just let us know.",
-      "short": "Meet your Team Leader at the coach park or station, then walk to Ramphal for games and lunch."
+      "short": "Coach park or station, then Ramphal"
     },
     {
       "time": "12:30",
@@ -616,7 +611,7 @@ const timetable = {
       "type": "prog",
       "name": "Welcome from the Sutton Trust",
       "detail": "Kick things off in the lecture theatre with Jack from the Trust and find out what the next three days have in store.",
-      "short": "Kick-off in the lecture theatre with Jack from the Trust."
+      "short": "Kick-off with Jack from the Trust"
     },
     {
       "time": "13:00",
@@ -625,7 +620,7 @@ const timetable = {
       "type": "prog",
       "name": "Welcome talk — first networking skills",
       "detail": "Louis Howell opens your first skills session with a talk on networking, a skill you’ll use all conference and long after.",
-      "short": "Louis Howell opens your first skills session with a talk on networking."
+      "short": "Louis Howell on networking skills"
     },
     {
       "time": "14:00",
@@ -634,7 +629,7 @@ const timetable = {
       "type": "prog",
       "name": "Group Intros",
       "detail": "Meet your new group and your Team Leader. Networking starts here.",
-      "short": "Meet your new group and your Team Leader. Networking starts here."
+      "short": "Meet your new group and Team Leader"
     },
     {
       "time": "15:00",
@@ -643,7 +638,7 @@ const timetable = {
       "type": "prog",
       "name": "Group project launch",
       "detail": "The Engineering Development Trust sets the challenge for your group project. You’ll present it to employer partners on Thursday.",
-      "short": "The Engineering Development Trust sets your group project challenge."
+      "short": "Your group project challenge"
     },
     {
       "time": "15:30",
@@ -652,7 +647,7 @@ const timetable = {
       "type": "break",
       "name": "Break",
       "detail": "Grab a drink and a snack in the Ramphal foyer. The prayer room is open.",
-      "short": "Drinks and snacks in the Ramphal foyer. Prayer room open."
+      "short": "Drinks and snacks in the foyer"
     },
     {
       "time": "15:45",
@@ -661,7 +656,7 @@ const timetable = {
       "type": "prog",
       "name": "Team Leader Question Time and Start of Group Project",
       "detail": "Ask your Team Leader anything, then start planning your group project.",
-      "short": "Ask your Team Leader anything, then start planning your project."
+      "short": "Ask questions, start your project"
     },
     {
       "time": "16:30",
@@ -670,7 +665,7 @@ const timetable = {
       "type": "log",
       "name": "Check-in to accommodation",
       "detail": "Get your key from your Team Leader and settle into your room. Relax in your flat kitchen or outside — your Team Leader will say where to meet for dinner at 18:30.",
-      "short": "Get your key from your Team Leader and settle in. They’ll say where to meet for dinner at 18:30."
+      "short": "Collect your key and settle in"
     },
     {
       "time": "18:30",
@@ -679,7 +674,7 @@ const timetable = {
       "type": "meal",
       "name": "Dinner",
       "detail": "Walk to the dining hall with your Team Leader.",
-      "short": "Walk to the dining hall with your Team Leader."
+      "short": "Walk over with your Team Leader"
     },
     {
       "time": "19:30",
@@ -688,7 +683,7 @@ const timetable = {
       "type": "social",
       "name": "Evening Activities: Pool, Quiz, or Crafts!",
       "detail": "Your evening, your choice: quiz, pool, crafts or a film, or head back to the accommodation.",
-      "short": "Quiz, pool, crafts or a film, or head back to the accommodation."
+      "short": "Quiz, pool, crafts or a film"
     },
     {
       "time": "22:00",
@@ -697,7 +692,7 @@ const timetable = {
       "type": "welfare",
       "name": "Curfew & flat checks",
       "detail": "Be back at the accommodation by 22:00 and in your own room (not the flat kitchen) by 22:30.",
-      "short": "Be back at the accommodation by 22:00 and in your own room (not the flat kitchen) by 22:30."
+      "short": "Back by 22:00, room by 22:30"
     }
   ],
   "d2": [
@@ -708,7 +703,7 @@ const timetable = {
       "type": "welfare",
       "name": "Wake-up call",
       "detail": "Your Team Leader will knock on your door to wake you. Meet at your meet-up point by 08:30 — nobody leaves until your whole group is registered.",
-      "short": "Meet at your meet-up point by 08:30. Nobody leaves until your whole group is registered."
+      "short": "Meet at your spot by 08:30"
     },
     {
       "time": "08:30",
@@ -717,7 +712,7 @@ const timetable = {
       "type": "meal",
       "name": "Breakfast & check-in",
       "detail": "Have breakfast in the dining hall with your Team Leader. Feel free to chat to people from other teams!",
-      "short": "Breakfast in the dining hall with your Team Leader."
+      "short": "Dining hall, with your Team Leader"
     },
     {
       "time": "09:30",
@@ -726,7 +721,7 @@ const timetable = {
       "type": "prog",
       "name": "Day intro — Sutton Trust intro to networking",
       "detail": "Head to the main lecture theatre at 09:30 for the Sutton Trust’s introduction to networking and the plan for the day.",
-      "short": "Main lecture theatre at 09:30 for the plan for the day."
+      "short": "Main lecture theatre at 09:30"
     },
     {
       "time": "10:00",
@@ -735,7 +730,7 @@ const timetable = {
       "type": "prog",
       "name": "Group project work",
       "detail": "Your group gets its own space to dig into the project. Explore campus with a map if you like, but make sure most of your time goes on the project.",
-      "short": "Your group gets its own space to work on the project."
+      "short": "Your own space for the project"
     },
     {
       "time": "11:15",
@@ -744,7 +739,7 @@ const timetable = {
       "type": "break",
       "name": "Break",
       "detail": "Snacks and drinks in the Ramphal foyer.",
-      "short": "Snacks and drinks in the Ramphal foyer."
+      "short": "Snacks and drinks in the foyer"
     },
     {
       "time": "11:40",
@@ -753,7 +748,7 @@ const timetable = {
       "type": "prog",
       "name": "Group project work",
       "detail": "Keep building your project and have a go at activities with the James Dyson Foundation. Be back in the main foyer with your Team Leader by 12:30.",
-      "short": "Keep building, and try activities with the James Dyson Foundation. Back in the main foyer by 12:30."
+      "short": "Keep building. Foyer by 12:30"
     },
     {
       "time": "12:30",
@@ -762,7 +757,7 @@ const timetable = {
       "type": "meal",
       "name": "Lunch with alumni",
       "detail": "Lunch with Sutton Trust alumni, people who have been on this programme themselves. Ask them anything about their pathways.",
-      "short": "Lunch with Sutton Trust alumni. Ask them anything about their pathways."
+      "short": "Ask the alumni anything"
     },
     {
       "time": "13:30",
@@ -771,7 +766,7 @@ const timetable = {
       "type": "prog",
       "name": "Alumni panel",
       "detail": "Hear from Sutton Trust alumni about their pathways, and bring your questions. Check in with your Team Leader first.",
-      "short": "Hear from Sutton Trust alumni about their pathways. Bring your questions."
+      "short": "Hear from alumni. Bring questions"
     },
     {
       "time": "14:45",
@@ -780,7 +775,7 @@ const timetable = {
       "type": "prog",
       "name": "Subject tour",
       "detail": "Go behind the scenes in Warwick’s engineering labs, in small groups.",
-      "short": "Go behind the scenes in Warwick’s engineering labs, in small groups."
+      "short": "Behind the scenes in the labs"
     },
     {
       "time": "16:00",
@@ -789,7 +784,7 @@ const timetable = {
       "type": "log",
       "name": "Return to accommodation",
       "detail": "Walk back to the accommodation. Get changed or relax before the activities.",
-      "short": "Walk back to the accommodation and get changed for the activities."
+      "short": "Walk back and get changed"
     },
     {
       "time": "16:30",
@@ -798,7 +793,7 @@ const timetable = {
       "type": "social",
       "name": "Sutton Trust sports session",
       "detail": "Time to get outside: rounders, football, frisbee and more on Warwick’s pitches. Wear sports kit and trainers (no studs or football boots) and bring bottled water.",
-      "short": "Rounders, football, frisbee and more. Sports kit and trainers (no studs), plus bottled water."
+      "short": "Sports kit and trainers, no studs"
     },
     {
       "time": "18:00",
@@ -807,7 +802,7 @@ const timetable = {
       "type": "log",
       "name": "Wrap-up & return to accommodation",
       "detail": "Head back to the accommodation to change before dinner.",
-      "short": "Head back to the accommodation to change before dinner."
+      "short": "Head back and change for dinner"
     },
     {
       "time": "18:45",
@@ -816,7 +811,7 @@ const timetable = {
       "type": "meal",
       "name": "BBQ Dinner",
       "detail": "Meet your Team Leader at your meet-up spot, then head to the BBQ dinner.",
-      "short": "Meet your Team Leader at your meet-up spot, then head to the BBQ."
+      "short": "Meet your Team Leader for the BBQ"
     },
     {
       "time": "20:00",
@@ -825,7 +820,7 @@ const timetable = {
       "type": "social",
       "name": "Evening Activities: Karaoke, Pool, or Crafts",
       "detail": "After the BBQ, join karaoke or pool at the Student Union, or head back to the accommodation. Be back by 22:00.",
-      "short": "Karaoke or pool at the Student Union, or head back. Be back by 22:00."
+      "short": "Karaoke or pool. Back by 22:00"
     },
     {
       "time": "22:00",
@@ -834,7 +829,7 @@ const timetable = {
       "type": "welfare",
       "name": "Curfew & flat checks",
       "detail": "Be back at the accommodation by 22:00 and check in with the overnight team before going to your room. Pack tonight — bags must be ready tomorrow morning.",
-      "short": "Back by 22:00 and check in with the overnight team. Pack tonight."
+      "short": "Back by 22:00. Pack tonight"
     }
   ],
   "d3": [
@@ -845,7 +840,7 @@ const timetable = {
       "type": "welfare",
       "name": "Wake-up call — last day",
       "detail": "Your Team Leader will knock on your door. Pack and bring all your belongings — you can't get back into your room after check-out.",
-      "short": "Pack and bring all your belongings. You can’t get back into your room after check-out."
+      "short": "Pack and bring everything"
     },
     {
       "time": "08:15",
@@ -854,7 +849,7 @@ const timetable = {
       "type": "meal",
       "name": "Breakfast, check-in & pack bags",
       "detail": "Drop your bags at Ramphal, then have breakfast. Afterwards, return to Ramphal to finish your group project.",
-      "short": "Drop your bags at Ramphal, then breakfast, then back to Ramphal."
+      "short": "Bags to Ramphal, then breakfast"
     },
     {
       "time": "09:00",
@@ -863,7 +858,7 @@ const timetable = {
       "type": "prog",
       "name": "Final delivery prep",
       "detail": "Last chance to rehearse: 30 minutes to run through your presentation so everyone gets a chance to speak.",
-      "short": "30 minutes to rehearse so everyone gets to speak."
+      "short": "30 mins to rehearse"
     },
     {
       "time": "09:30",
@@ -872,7 +867,7 @@ const timetable = {
       "type": "prog",
       "name": "Group project delivery",
       "detail": "The big moment: present your group project to employer partners, Sutton Trust staff and fellow Pathways students.",
-      "short": "The big moment: present to employer partners, staff and fellow students."
+      "short": "Present to employer partners"
     },
     {
       "time": "11:00",
@@ -881,7 +876,7 @@ const timetable = {
       "type": "prog",
       "name": "Feedback session",
       "detail": "Get feedback on your project straight from employers, coordinators and Sutton Trust staff.",
-      "short": "Feedback from employers, coordinators and Sutton Trust staff."
+      "short": "Feedback on your project"
     },
     {
       "time": "11:30",
@@ -890,7 +885,7 @@ const timetable = {
       "type": "prog",
       "name": "Awards & networking",
       "detail": "Celebrate the best group projects, with some individual shout-outs too. Then it’s open networking with employers.",
-      "short": "Awards for the best projects, then open networking with employers."
+      "short": "Awards, then employer networking"
     },
     {
       "time": "12:15",
@@ -899,7 +894,7 @@ const timetable = {
       "type": "meal",
       "name": "Lunch (45 mins)",
       "detail": "Lunch in the foyer, including the group photo.",
-      "short": "Lunch in the foyer, including the group photo."
+      "short": "Lunch and the group photo"
     },
     {
       "time": "13:00",
@@ -908,7 +903,7 @@ const timetable = {
       "type": "prog",
       "name": "Spotlight sessions",
       "detail": "Small-group sessions with top employers from the industry (names coming soon). You’ll meet 2 employers in your assigned room: ask about their work and the routes in.",
-      "short": "Small groups with top employers (names coming soon). You’ll meet 2 in your assigned room."
+      "short": "Small groups with top employers"
     },
     {
       "time": "14:20",
@@ -917,7 +912,7 @@ const timetable = {
       "type": "prog",
       "name": "Reflection & certificates",
       "detail": "Return to the lecture theatre for a goodbye from the Trust, then head to your university room to collect your certificate.",
-      "short": "A goodbye from the Trust, then collect your certificate in your university room."
+      "short": "Goodbye, then your certificate"
     },
     {
       "time": "14:45",
@@ -926,7 +921,7 @@ const timetable = {
       "type": "log",
       "name": "Departure",
       "detail": "Collect your bags from the luggage room and head to the coaches or station. Have a safe journey home!",
-      "short": "Collect your bags and head to the coaches or station. Safe journey home!"
+      "short": "Collect bags. Safe journey home!"
     }
   ]
 };
